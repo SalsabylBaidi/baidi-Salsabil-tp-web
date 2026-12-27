@@ -1,0 +1,596 @@
+/* ==========================================================================
+   Variables de thème — Rose clair & Violet
+   ========================================================================== */
+   :root {
+    --couleur-fond: #fdf2f8;            /* Rose très clair */
+    --couleur-surface: #ffffff;         /* Blanc pour les cartes */
+    --couleur-surface-alt: #f5f3ff;     /* Lavande très clair (sections alternées) */
+    --couleur-texte: #2e1065;           /* Violet très foncé (excellent contraste) */
+    --couleur-texte-secondaire: #6b21a8;/* Violet moyen */
+    --couleur-accent: #7c3aed;          /* Violet principal */
+    --couleur-accent-survol: #6d28d9;   /* Violet plus foncé au survol */
+    --couleur-bordure: #e9d5ff;         /* Bordure lilas/rose */
+    --couleur-erreur: #be123c;          /* Rose-rouge pour les erreurs */
+    --couleur-succes: #15803d;          /* Vert pour la confirmation */
+    --ombre: 0 4px 12px rgba(124, 58, 237, 0.12);
+    --rayon: 0.75rem;
+    --transition: 0.25s ease;
+}
+
+body.mode-sombre {
+    --couleur-fond: #1e1033;            /* Violet nuit */
+    --couleur-surface: #2b1847;         /* Violet profond pour les cartes */
+    --couleur-surface-alt: #24133d;     /* Violet intermédiaire */
+    --couleur-texte: #fdf2f8;           /* Rose très clair pour le texte */
+    --couleur-texte-secondaire: #e9d5ff;/* Lavande clair */
+    --couleur-accent: #f472b6;          /* Rose lumineux */
+    --couleur-accent-survol: #f9a8d4;   /* Rose plus clair au survol */
+    --couleur-bordure: #4c1d95;         /* Bordure violette */
+    --couleur-erreur: #fda4af;          /* Rose clair pour les erreurs */
+    --couleur-succes: #86efac;          /* Vert clair */
+    --ombre: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+/* ==========================================================================
+   Réinitialisation & Styles de base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 100%;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--couleur-fond);
+    color: var(--couleur-texte);
+    line-height: 1.6;
+    transition: background-color var(--transition), color var(--transition);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: var(--couleur-accent);
+    text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+    text-decoration: underline;
+}
+
+/* Accessibilité : contour visible au clavier */
+:focus-visible {
+    outline: 3px solid var(--couleur-accent);
+    outline-offset: 2px;
+}
+
+/* Lien d'évitement masqué visuellement sauf au focus */
+.lien-evitement {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background-color: var(--couleur-accent);
+    color: #ffffff;
+    padding: 0.75rem 1.25rem;
+    z-index: 1000;
+}
+
+.lien-evitement:focus {
+    left: 1rem;
+    top: 1rem;
+}
+
+/* ==========================================================================
+   Utilitaires de mise en page
+   ========================================================================== */
+.conteneur {
+    width: min(92%, 70rem);
+    margin-inline: auto;
+}
+
+.conteneur-etroit {
+    width: min(92%, 44rem);
+}
+
+.section {
+    padding-block: 4.5rem;
+}
+
+.section-alternee {
+    background-color: var(--couleur-surface-alt);
+}
+
+.titre-section {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    margin-bottom: 2.2rem;
+    text-align: center;
+    position: relative;
+}
+
+.titre-section::after {
+    content: "";
+    display: block;
+    width: 3.5rem;
+    height: 0.25rem;
+    background-color: var(--couleur-accent);
+    margin: 0.6rem auto 0;
+    border-radius: 999px;
+}
+
+/* ==========================================================================
+   En-tête & Navigation
+   ========================================================================== */
+.entete-site {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--couleur-surface);
+    border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.barre-navigation {
+    width: min(92%, 70rem);
+    margin-inline: auto;
+    min-height: 4.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--couleur-texte);
+    text-decoration: none;
+}
+
+.logo .accent {
+    color: var(--couleur-accent);
+}
+
+.menu-liste {
+    list-style: none;
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+}
+
+.menu-liste a {
+    color: var(--couleur-texte);
+    font-weight: 500;
+}
+
+.menu-liste a:hover {
+    color: var(--couleur-accent);
+    text-decoration: none;
+}
+
+.btn-theme {
+    background-color: transparent;
+    color: var(--couleur-texte);
+    border: 1px solid var(--couleur-bordure);
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transition), border-color var(--transition);
+}
+
+.btn-theme:hover {
+    background-color: var(--couleur-surface-alt);
+    border-color: var(--couleur-accent);
+}
+
+.btn-menu-mobile {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--couleur-bordure);
+    color: var(--couleur-texte);
+    font-size: 1.35rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 0.4rem;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   Section Hero (Présentation)
+   ========================================================================== */
+.hero-grille {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+}
+
+.hero-photo-conteneur {
+    flex-shrink: 0;
+}
+
+.hero-photo {
+    width: 13.75rem;
+    height: 13.75rem;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--couleur-accent);
+    box-shadow: var(--ombre);
+}
+
+.salutation {
+    color: var(--couleur-accent);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.hero-texte h1 {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+}
+
+.sous-titre {
+    font-size: 1.2rem;
+    color: var(--couleur-texte-secondaire);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.description {
+    max-width: 38rem;
+    margin-bottom: 1.5rem;
+    color: var(--couleur-texte-secondaire);
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Boutons réutilisables */
+.btn {
+    display: inline-block;
+    padding: 0.7rem 1.4rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: background-color var(--transition), color var(--transition), transform 0.15s ease;
+    text-decoration: none;
+}
+
+.btn:hover {
+    text-decoration: none;
+    transform: translateY(-2px);
+}
+
+.btn-primaire {
+    background-color: var(--couleur-accent);
+    color: #ffffff;
+}
+
+body.mode-sombre .btn-primaire {
+    color: #0f172a;
+}
+
+.btn-primaire:hover {
+    background-color: var(--couleur-accent-survol);
+}
+
+.btn-secondaire {
+    border-color: var(--couleur-accent);
+    color: var(--couleur-accent);
+    background-color: transparent;
+}
+
+.btn-large {
+    width: 100%;
+    font-size: 1rem;
+}
+
+/* ==========================================================================
+   Formation (Grille de cartes)
+   ========================================================================== */
+.grille-cartes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 1.5rem;
+}
+
+.carte {
+    background-color: var(--couleur-surface);
+    padding: 1.75rem;
+    border-radius: var(--rayon);
+    border: 1px solid var(--couleur-bordure);
+    box-shadow: var(--ombre);
+}
+
+.badge-date {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--couleur-accent);
+    margin-bottom: 0.5rem;
+}
+
+.etablissement {
+    color: var(--couleur-texte-secondaire);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+/* ==========================================================================
+   Expériences (Timeline)
+   ========================================================================== */
+.timeline {
+    border-left: 3px solid var(--couleur-accent);
+    padding-left: 1.5rem;
+    display: grid;
+    gap: 2rem;
+}
+
+.timeline-item {
+    background-color: var(--couleur-surface);
+    padding: 1.5rem;
+    border-radius: var(--rayon);
+    border: 1px solid var(--couleur-bordure);
+    box-shadow: var(--ombre);
+}
+
+.liste-taches {
+    padding-left: 1.25rem;
+    color: var(--couleur-texte-secondaire);
+}
+
+.liste-taches li {
+    margin-bottom: 0.35rem;
+}
+
+/* ==========================================================================
+   Compétences (Barres animées)
+   ========================================================================== */
+.grille-competences {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 1.5rem;
+}
+
+.competence-item {
+    background-color: var(--couleur-surface);
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--rayon);
+    border: 1px solid var(--couleur-bordure);
+}
+
+.competence-entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.6rem;
+}
+
+.competence-entete h3 {
+    font-size: 1rem;
+}
+
+.pourcentage {
+    font-weight: 700;
+    color: var(--couleur-accent);
+}
+
+.barre-fond {
+    width: 100%;
+    height: 0.75rem;
+    background-color: var(--couleur-surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.barre-remplissage {
+    width: 0;
+    height: 100%;
+    background-color: var(--couleur-accent);
+    border-radius: 999px;
+    transition: width 1s ease-out;
+}
+
+/* ==========================================================================
+   Projets
+   ========================================================================== */
+.grille-projets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 1.75rem;
+}
+
+.carte-projet {
+    background-color: var(--couleur-surface);
+    border-radius: var(--rayon);
+    overflow: hidden;
+    border: 1px solid var(--couleur-bordure);
+    box-shadow: var(--ombre);
+    display: flex;
+    flex-direction: column;
+}
+
+.projet-image {
+    width: 100%;
+    height: 13rem;
+    object-fit: cover;
+}
+
+.projet-contenu {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    flex: 1;
+}
+
+.technologies {
+    font-size: 0.9rem;
+    color: var(--couleur-texte-secondaire);
+}
+
+.lien-projet {
+    margin-top: auto;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   Formulaire de contact
+   ========================================================================== */
+.intro-contact {
+    text-align: center;
+    color: var(--couleur-texte-secondaire);
+    margin-bottom: 1.75rem;
+}
+
+.formulaire-contact {
+    background-color: var(--couleur-surface);
+    padding: 2rem;
+    border-radius: var(--rayon);
+    border: 1px solid var(--couleur-bordure);
+    box-shadow: var(--ombre);
+    display: grid;
+    gap: 1.25rem;
+}
+
+.groupe-champ {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+label {
+    font-weight: 600;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 0.5rem;
+    background-color: var(--couleur-fond);
+    color: var(--couleur-texte);
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+input.champ-invalide,
+textarea.champ-invalide {
+    border-color: var(--couleur-erreur);
+}
+
+.message-erreur {
+    color: var(--couleur-erreur);
+    font-size: 0.875rem;
+    min-height: 1.1rem;
+}
+
+.message-statut {
+    font-weight: 600;
+    text-align: center;
+    min-height: 1.25rem;
+}
+
+.message-statut.succes {
+    color: var(--couleur-succes);
+}
+
+/* ==========================================================================
+   Pied de page & Bouton Retour en haut
+   ========================================================================== */
+.pied-de-page {
+    background-color: var(--couleur-surface);
+    border-top: 1px solid var(--couleur-bordure);
+    padding-block: 1.5rem;
+}
+
+.pied-de-page-contenu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    color: var(--couleur-texte-secondaire);
+    font-size: 0.9rem;
+}
+
+.btn-retour-haut {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--couleur-accent);
+    color: #ffffff;
+    font-size: 1.35rem;
+    cursor: pointer;
+    box-shadow: var(--ombre);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition), transform 0.2s ease;
+}
+
+body.mode-sombre .btn-retour-haut {
+    color: #0f172a;
+}
+
+.btn-retour-haut.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.btn-retour-haut:hover {
+    transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   Responsive (Tablette & Mobile)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .hero-grille {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.75rem;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .btn-menu-mobile {
+        display: block;
+    }
+
+    .menu-liste {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-block: 0.75rem;
+        border-top: 1px solid var(--couleur-bordure);
+    }
+
+    .menu-liste.ouvert {
+        display: flex;
+    }
+}

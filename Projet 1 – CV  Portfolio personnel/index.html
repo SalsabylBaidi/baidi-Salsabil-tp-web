@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CV en ligne de Youssef Ben Ali - Développeur Web">
+    <title>CV - Salsabyl baidi | Développeur Web</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- Lien d'évitement pour l'accessibilité -->
+    <a href="#contenu-principal" class="lien-evitement">Aller au contenu principal</a>
+
+    <!-- Barre de navigation -->
+    <header class="entete-site">
+        <nav class="barre-navigation" aria-label="Navigation principale">
+            <a href="#accueil" class="logo">Salsabyl<span class="accent">.dev</span></a>
+            
+            <button type="button" id="btn-menu-mobile" class="btn-menu-mobile" aria-expanded="false" aria-controls="menu-liste" aria-label="Ouvrir le menu">
+                &#9776;
+            </button>
+
+            <ul id="menu-liste" class="menu-liste">
+                <li><a href="#formation">Formation</a></li>
+                <li><a href="#experiences">Expériences</a></li>
+                <li><a href="#competences">Compétences</a></li>
+                <li><a href="#projets">Projets</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <button type="button" id="btn-theme" class="btn-theme" aria-label="Basculer entre le mode clair et le mode sombre">
+                Mode sombre
+            </button>
+        </nav>
+    </header>
+
+    <main id="contenu-principal">
+        <!-- Section En-tête / Présentation -->
+        <section id="accueil" class="section hero">
+            <div class="conteneur hero-grille">
+                <figure class="hero-photo-conteneur">
+                    <img src="images/salsabil.jpeg" alt="Portrait de Youssef Ben Ali" class="hero-photo" width="220" height="220">
+                </figure>
+                <div class="hero-texte">
+                    <p class="salutation">Bonjour, je suis</p>
+                    <h1>Salsabyl Baidi</h1>
+                    <p class="sous-titre">Étudiante en Informatique de gestion ; BUSINESS INFORMATION SYSTEM</p>
+                    <p class="description">
+                        Étudiante en 2éme année à l'École supérieure de l'économie numérique Université de
+                        la Manouba spécialisé en informatique de gestion avec une base en informatique (HTML CSS JavaScript SQL) 
+                        .Motivée et curieuse, à la recherche d'un stage pour développer mes compétences relever de nouveaux défis et accueillir une expérience professionnelle enrichissante
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#contact" class="btn btn-primaire">Me contacter</a>
+                        <a href="#projets" class="btn btn-secondaire">Voir mes projets</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Formation -->
+        <section id="formation" class="section section-alternee">
+            <div class="conteneur">
+                <h2 class="titre-section">Formation</h2>
+                    <article class="carte">
+                        <p class="badge-date">2024 – 2025</p>
+                        <h3>Baccalauréat Sciences de l'Informatique</h3>
+                        <p class="etablissement">Lycée Sidi Thabet Ariana</p>
+                        <p>Mention assez Bien. Initiation à la programmation (Python) et aux systèmes web.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Expériences / Stages -->
+        <section id="experiences" class="section">
+            <div class="conteneur">
+                <h2 class="titre-section">Expériences &amp; Stages</h2>
+                <div class="timeline">
+                    <article class="timeline-item">
+                        <p class="badge-date">Été 2026 (2 mois)</p>
+                        
+                        <p class="etablissement">Société Enda tamweel</p>
+                        <ul class="liste-taches">
+                            <li>évaluer la solvabilité des clients, monter des dossiers de financement.</li>
+                            <li> analyser les capacités de remboursement et suivre le recouvrement.</li>
+                            <li>comprenez le fonctionnement réel des très petites entreprises (TPE) et des projets informels en Tunisie, un atout majeur pour le secteur bancaire.</li>
+                        </ul>
+                    </article>
+
+                    <article class="timeline-item">
+                        <p class="badge-date">2026 – 2027</p>
+                        <h3>Participation dan un Club </h3>
+                        
+                        <ul class="liste-taches">
+                            <li>Planification et coordination d'événements universitaires de A à Z, incluant la gestion logistique et le respect des délais..</li>
+                            <li>Contribution au site web de l'événement annuel du club.</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Compétences -->
+        <section id="competences" class="section section-alternee">
+            <div class="conteneur">
+                <h2 class="titre-section">Compétences</h2>
+                <div class="grille-competences">
+                    <article class="competence-item">
+                        <div class="competence-entete">
+                            <h3>HTML5 &amp; Accessibilité</h3>
+                            <span class="pourcentage">90%</span>
+                        </div>
+                        <div class="barre-fond" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="Niveau en HTML5 : 90%">
+                            <div class="barre-remplissage" data-niveau="90"></div>
+                        </div>
+                    </article>
+
+                    <article class="competence-item">
+                        <div class="competence-entete">
+                            <h3>CSS</h3>
+                            <span class="pourcentage">85%</span>
+                        </div>
+                        <div class="barre-fond" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="Niveau en CSS3 : 85%">
+                            <div class="barre-remplissage" data-niveau="85"></div>
+                        </div>
+                    </article>
+
+                    <article class="competence-item">
+                        <div class="competence-entete">
+                            <h3>JavaScript</h3>
+                            <span class="pourcentage">75%</span>
+                        </div>
+                        <div class="barre-fond" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="Niveau en JavaScript : 75%">
+                            <div class="barre-remplissage" data-niveau="75"></div>
+                        </div>
+                    </article>
+
+                    <article class="competence-item">
+                        <div class="competence-entete">
+                            <h3>Base de données</h3>
+                            <span class="pourcentage">70%</span>
+                        </div>
+                        <div class="barre-fond" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-label="Niveau en Git et GitHub : 70%">
+                            <div class="barre-remplissage" data-niveau="70"></div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Projets -->
+        <section id="projets" class="section">
+            <div class="conteneur">
+                <h2 class="titre-section">Projets réalisés</h2>
+                <div class="grille-projets">
+                    <article class="carte-projet">
+                        <img src="images/cowork.png" class="projet-image" width="400" height="220">
+                        <div class="projet-contenu">
+                            <h3>Espace de coworking</h3>
+                            <p>CoWorkTN est une application web simple pour gérer les réservations d'un espace de coworking à Tunis.</p>
+                            <p><strong>Matiére : Coosi</strong></p>
+                            <p class="technologies"><strong>Technologies :</strong> UML </p>
+                            <a href="#contact" class="lien-projet">Demander une démo</a>
+                        </div>
+                    </article>
+
+                    <article class="carte-projet">
+                        <img src="images/login.png" class="projet-image" width="400" height="220">
+                        <div class="projet-contenu">
+                            <h3>Site Campus Hub </h3>
+                            <p>Découvrez les clubs, hackathons, formations certifiées et événements de toutes les facultés.</p>
+                            <p><strong>Matiére : Programmmation web</strong></p>
+                            <p class="technologies"><strong>Technologies :</strong> HTML5, CSS , Javascipt</p>
+                            <a href="#contact" class="lien-projet">En savoir plus</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Contact -->
+        <section id="contact" class="section section-alternee">
+            <div class="conteneur conteneur-etroit">
+                <h2 class="titre-section">Contact</h2>
+                <p class="intro-contact">Une question ou une proposition de stage ? Envoyez-moi un message.</p>
+
+                <form id="formulaire-contact" class="formulaire-contact" novalidate>
+                    <div class="groupe-champ">
+                        <label for="nom">Nom complet</label>
+                        <input type="text" id="nom" name="nom" required>
+                        <span class="message-erreur" id="erreur-nom" aria-live="polite"></span>
+                    </div>
+
+                    <div class="groupe-champ">
+                        <label for="email">Adresse e-mail</label>
+                        <input type="email" id="email" name="email"  required>
+                        <span class="message-erreur" id="erreur-email" aria-live="polite"></span>
+                    </div>
+
+                    <div class="groupe-champ">
+                        <label for="sujet">Sujet</label>
+                        <input type="text" id="sujet" name="sujet"  required>
+                        <span class="message-erreur" id="erreur-sujet" aria-live="polite"></span>
+                    </div>
+
+                    <div class="groupe-champ">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Votre message (minimum 10 caractères)..." required></textarea>
+                        <span class="message-erreur" id="erreur-message" aria-live="polite"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primaire btn-large">Envoyer le message</button>
+                    <p id="message-statut" class="message-statut" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="pied-de-page">
+        <div class="conteneur pied-de-page-contenu">
+            <p>&copy; 2026 Salsabyl Baidi — Tous droits réservés.</p>
+            <p>Ariana, Tunisie</p>
+        </div>
+    </footer>
+
+    <!-- Bouton Retour en haut -->
+    <button type="button" id="btn-retour-haut" class="btn-retour-haut" aria-label="Retour en haut de la page" title="Retour en haut">
+        &#8679;
+    </button>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navbar container" aria-label="Navigation principale">
+        <a class="logo" href="index.html" aria-label="Sakura Sushi, accueil">
+          <span class="logo-mark" aria-hidden="true">桜</span>
+          <span>SAKURA<span class="logo-accent"> SUSHI</span></span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Ouvrir le menu"
+          aria-controls="navigation"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <ul class="nav-links" id="navigation">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="carte.html">Notre carte</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+          <li>
+            <a class="nav-reservation" href="reservation.html">Réservation</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <section class="menu-section section-space" id="carte">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Nos spécialités</p>
+          <h2>Une carte pleine de fraîcheur</h2>
+          <p>
+            Des recettes délicates, préparées chaque jour avec des produits
+            soigneusement sélectionnés.
+          </p>
+        </div>
+
+        <div class="menu-grid">
+          <article class="dish-card">
+            <img src="images/sushi1.jpeg" loading="lazy" />
+            <div class="dish-info">
+              <div class="dish-title-row">
+                <h3>Assortiment Sakura</h3>
+                <span class="price">42 DT</span>
+              </div>
+              <p>12 pièces : nigiri, maki et california rolls.</p>
+            </div>
+          </article>
+
+          <article class="dish-card">
+            <img src="images/sushi2.jpeg" loading="lazy" />
+            <div class="dish-info">
+              <div class="dish-title-row">
+                <h3>California saumon</h3>
+                <span class="price">28 DT</span>
+              </div>
+              <p>Saumon frais, avocat, concombre et sésame.</p>
+            </div>
+          </article>
+
+          <article class="dish-card">
+            <img src="images/sushi3.jpeg" loading="lazy" />
+            <div class="dish-info">
+              <div class="dish-title-row">
+                <h3>Nigiri saumon</h3>
+                <span class="price">24 DT</span>
+              </div>
+              <p>6 pièces de saumon délicatement posées sur le riz.</p>
+            </div>
+          </article>
+
+          <article class="dish-card">
+            <img src="images/sushi4.jpeg" loading="lazy" />
+            <div class="dish-info">
+              <div class="dish-title-row">
+                <h3>Maki végétarien</h3>
+                <span class="price">19 DT</span>
+              </div>
+              <p>Avocat, concombre et carotte, avec une sauce légère.</p>
+            </div>
+          </article>
+
+          <article class="dish-card">
+            <img src="images/sushi5.jpeg" loading="lazy" />
+            <div class="dish-info">
+              <div class="dish-title-row">
+                <h3>Mix du chef</h3>
+                <span class="price">36 DT</span>
+              </div>
+              <p>Une sélection surprise des créations du chef.</p>
+            </div>
+          </article>
+
+          <article class="dish-card">
+            <img src="images/sushi6.jpeg" loading="lazy" />
+            <div class="dish-info">
+              <div class="dish-title-row">
+                <h3>Dragon rolls</h3>
+                <span class="price">32 DT</span>
+              </div>
+              <p>Rouleaux croustillants, avocat et sauce maison.</p>
+            </div>
+          </article>
+        </div>
+        <p class="menu-note">* Prix indicatifs en dinars tunisiens (DT).</p>
+      </div>
+    </section>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="logo footer-logo" href="index.html">
+            <span class="logo-mark" aria-hidden="true">桜</span>
+            <span>SAKURA<span class="logo-accent"> SUSHI</span></span>
+          </a>
+          <p>
+            Une expérience japonaise authentique<br />à partager et à savourer.
+          </p>
+        </div>
+        <div>
+          <h2>Horaires</h2>
+          <p>Mardi – Dimanche</p>
+          <p>12h00 – 15h00 / 18h00 – 23h00</p>
+          <p>Lundi : fermé</p>
+        </div>
+        <div>
+          <h2>Coordonnées</h2>
+          <p>Avenue de la République, Tunis</p>
+          <p>+216 71 000 000</p>
+          <p>contact@sakurasushi.tn</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>桜 Sakura Sushi</p>
+      </div>
+    </footer>
+  </body>
+</html>

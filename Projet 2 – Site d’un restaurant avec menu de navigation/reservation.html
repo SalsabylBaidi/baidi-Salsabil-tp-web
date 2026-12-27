@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Navigation principale">
+            <a class="logo" href="index.html" aria-label="Sakura Sushi, accueil">
+                <span class="logo-mark" aria-hidden="true">桜</span>
+                <span>SAKURA<span class="logo-accent"> SUSHI</span></span>
+            </a>
+
+            <button class="menu-toggle" type="button" aria-label="Ouvrir le menu"
+                    aria-controls="navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="navigation">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="carte.html">Notre carte</a></li>
+                <li><a href="apropos.html">À propos</a></li>
+                <li><a class="nav-reservation" href="reservation.html">Réservation</a></li>
+            </ul>
+        </nav>
+    </header>
+    <section class="reservation-section section-space" id="reservation">
+        <div class="container reservation-layout">
+            <div class="reservation-intro">
+                <p class="eyebrow">Votre table vous attend</p>
+                <h2>Réservez votre moment Sakura.</h2>
+                <p>Remplissez le formulaire et préparez-vous à savourer un moment gourmand.</p>
+                <div class="contact-details">
+                    <p><span aria-hidden="true">⌖</span> Avenue de la République, Tunis</p>
+                    <p><span aria-hidden="true">☎</span> +216 71 000 000</p>
+                    <p><span aria-hidden="true">✉</span> contact@sakurasushi.tn</p>
+                </div>
+            </div>
+
+            <form class="reservation-form" id="reservation-form" novalidate>
+                <h3>Demande de réservation</h3>
+
+                <div class="form-field">
+                    <label for="name">Nom complet</label>
+                    <input type="text" id="name" name="name" placeholder="Votre nom" autocomplete="name" required>
+                    <small class="error-message" id="name-error"></small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" name="date" required>
+                        <small class="error-message" id="date-error"></small>
+                    </div>
+                    <div class="form-field">
+                        <label for="guests">Personnes</label>
+                        <select id="guests" name="guests" required>
+                            <option value="">Choisir</option>
+                            <option value="1">1 personne</option>
+                            <option value="2">2 personnes</option>
+                            <option value="3">3 personnes</option>
+                            <option value="4">4 personnes</option>
+                            <option value="5">5 personnes</option>
+                            <option value="6">6 personnes</option>
+                            <option value="7">7 personnes</option>
+                            <option value="8">8 personnes</option>
+                        </select>
+                        <small class="error-message" id="guests-error"></small>
+                    </div>
+                </div>
+
+                <button class="button button-primary submit-button" type="submit">Envoyer la réservation</button>
+                <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+                <p class="form-disclaimer">Ceci est une démonstration : l'envoi ne crée pas une réservation réelle.</p>
+            </form>
+        </div>
+    </section>
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <a class="logo footer-logo" href="index.html">
+                    <span class="logo-mark" aria-hidden="true">桜</span>
+                    <span>SAKURA<span class="logo-accent"> SUSHI</span></span>
+                </a>
+                <p>Une expérience japonaise authentique<br>à partager et à savourer.</p>
+            </div>
+            <div>
+                <h2>Horaires</h2>
+                <p>Mardi – Dimanche</p>
+                <p>12h00 – 15h00 / 18h00 – 23h00</p>
+                <p>Lundi : fermé</p>
+            </div>
+            <div>
+                <h2>Coordonnées</h2>
+                <p>Avenue de la République, Tunis</p>
+                <p>+216 71 000 000</p>
+                <p>contact@sakurasushi.tn</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p> 桜 Sakura Sushi</p>
+        </div>
+    </footer>
+</body>
+</html>

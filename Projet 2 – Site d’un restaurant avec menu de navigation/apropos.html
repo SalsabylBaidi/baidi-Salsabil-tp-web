@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Navigation principale">
+            <a class="logo" href="index.html" aria-label="Sakura Sushi, accueil">
+                <span class="logo-mark" aria-hidden="true">桜</span>
+                <span>SAKURA<span class="logo-accent"> SUSHI</span></span>
+            </a>
+
+            <button class="menu-toggle" type="button" aria-label="Ouvrir le menu"
+                    aria-controls="navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="navigation">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="carte.html">Notre carte</a></li>
+                <li><a href="apropos.html">À propos</a></li>
+                <li><a class="nav-reservation" href="reservation.html">Réservation</a></li>
+            </ul>
+        </nav>
+    </header>
+    <section class="about-section section-space" id="apropos">
+        <div class="container about-layout">
+            <div class="about-image">
+                <img src="images/acc.jpeg" loading="lazy">
+                <span class="image-caption">Fait avec passion, servi avec soin.</span>
+            </div>
+            <div class="about-content">
+                <p class="eyebrow">Notre histoire</p>
+                <h2>La tradition japonaise, au cœur de votre table.</h2>
+                <p>
+                    Chez Sakura Sushi, nous croyons que chaque plat raconte une histoire.
+                    Notre équipe associe des techniques japonaises à des ingrédients frais
+                    pour vous offrir une expérience gourmande et chaleureuse.
+                </p>
+                <p>
+                    Que ce soit pour un déjeuner entre amis, un dîner en famille ou une
+                    occasion spéciale, nous vous accueillons dans une ambiance conviviale.
+                </p>
+                <a class="text-link" href="reservation.html">Venez nous rendre visite 
+                    <span aria-hidden="true">→</span></a>
+            </div>
+        </div>
+    </section>
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <a class="logo footer-logo" href="index.html">
+                    <span class="logo-mark" aria-hidden="true">桜</span>
+                    <span>SAKURA<span class="logo-accent"> SUSHI</span></span>
+                </a>
+                <p>Une expérience japonaise authentique<br>à partager et à savourer.</p>
+            </div>
+            <div>
+                <h2>Horaires</h2>
+                <p>Mardi – Dimanche</p>
+                <p>12h00 – 15h00 / 18h00 – 23h00</p>
+                <p>Lundi : fermé</p>
+            </div>
+            <div>
+                <h2>Coordonnées</h2>
+                <p>Avenue de la République, Tunis</p>
+                <p>+216 71 000 000</p>
+                <p>contact@sakurasushi.tn</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p> 桜 Sakura Sushi</p>
+        </div>
+    </footer>
+</body>
+</html>

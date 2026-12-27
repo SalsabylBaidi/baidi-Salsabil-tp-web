@@ -1,0 +1,381 @@
+/* ==========================================================================
+   Variables de thème — Rose clair & Violet
+   ========================================================================== */
+   :root {
+    --couleur-fond: #fdf2f8;            /* Rose très clair */
+    --couleur-surface: #ffffff;         /* Blanc */
+    --couleur-surface-alt: #f5f3ff;     /* Lavande clair */
+    --couleur-texte: #2e1065;           /* Violet très foncé */
+    --couleur-texte-secondaire: #6b21a8;/* Violet moyen */
+    --couleur-accent: #7c3aed;          /* Violet principal */
+    --couleur-accent-survol: #6d28d9;   /* Violet foncé */
+    --couleur-bordure: #e9d5ff;         /* Lilas */
+    --couleur-gagne: #15803d;           /* Vert victoire */
+    --couleur-perdu: #be123c;           /* Rose-rouge défaite */
+    --couleur-egalite: #6b21a8;         /* Violet égalité */
+    --ombre: 0 4px 14px rgba(124, 58, 237, 0.12);
+    --rayon: 0.85rem;
+    --transition: 0.25s ease;
+}
+
+/* ==========================================================================
+   Réinitialisation & Styles de base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--couleur-fond);
+    color: var(--couleur-texte);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Accessibilité : focus visible au clavier */
+:focus-visible {
+    outline: 3px solid var(--couleur-accent);
+    outline-offset: 3px;
+}
+
+.lien-evitement {
+    position: absolute;
+    left: -9999px;
+    background-color: var(--couleur-accent);
+    color: #ffffff;
+    padding: 0.65rem 1rem;
+    z-index: 100;
+}
+
+.lien-evitement:focus {
+    left: 1rem;
+    top: 1rem;
+}
+
+/* Masquer visuellement un titre tout en le gardant lisible par les lecteurs d'écran */
+.visuellement-cache {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+.conteneur {
+    width: min(92%, 52rem);
+    margin-inline: auto;
+}
+
+/* ==========================================================================
+   En-tête & Pied de page
+   ========================================================================== */
+.entete-site {
+    background-color: var(--couleur-surface);
+    border-bottom: 2px solid var(--couleur-bordure);
+    padding-block: 1.75rem;
+    text-align: center;
+}
+
+.entete-contenu h1 {
+    font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+    color: var(--couleur-texte);
+}
+
+.sous-titre {
+    color: var(--couleur-texte-secondaire);
+    font-weight: 500;
+    margin-top: 0.3rem;
+}
+
+main {
+    flex: 1;
+    padding-block: 2rem;
+    display: grid;
+    gap: 2rem;
+}
+
+.titre-section {
+    font-size: 1.25rem;
+    text-align: center;
+    margin-bottom: 1.25rem;
+    color: var(--couleur-texte);
+}
+
+.pied-de-page {
+    background-color: var(--couleur-surface);
+    border-top: 1px solid var(--couleur-bordure);
+    padding-block: 1.2rem;
+    text-align: center;
+    color: var(--couleur-texte-secondaire);
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   Tableau des scores
+   ========================================================================== */
+.section-scores {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.carte-score {
+    background-color: var(--couleur-surface);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    padding: 1rem;
+    text-align: center;
+    box-shadow: var(--ombre);
+}
+
+.carte-objectif {
+    background-color: var(--couleur-surface-alt);
+}
+
+.label-score {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--couleur-texte-secondaire);
+}
+
+.valeur-score {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--couleur-accent);
+}
+
+.valeur-objectif {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-top: 0.45rem;
+}
+
+/* ==========================================================================
+   Arène de duel
+   ========================================================================== */
+.section-arene {
+    background-color: var(--couleur-surface);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    padding: 1.75rem;
+    box-shadow: var(--ombre);
+    text-align: center;
+}
+
+.duel-grille {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.duel-choix {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.duel-choix img {
+    width: 6.25rem;
+    height: 6.25rem;
+    padding: 0.75rem;
+    background-color: var(--couleur-surface-alt);
+    border-radius: 50%;
+    border: 2px solid var(--couleur-bordure);
+}
+
+.duel-choix figcaption {
+    font-weight: 600;
+    color: var(--couleur-texte-secondaire);
+}
+
+.versus {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--couleur-accent);
+}
+
+.message-resultat {
+    font-size: 1.2rem;
+    font-weight: 700;
+    min-height: 1.8rem;
+}
+
+.message-resultat.gagne {
+    color: var(--couleur-gagne);
+}
+
+.message-resultat.perdu {
+    color: var(--couleur-perdu);
+}
+
+.message-resultat.egalite {
+    color: var(--couleur-egalite);
+}
+
+/* Animation de rebond lors d'une manche */
+@keyframes rebond {
+    0% { transform: scale(0.92); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+.anime-manche {
+    animation: rebond 0.35s ease;
+}
+
+/* ==========================================================================
+   Boutons de choix
+   ========================================================================== */
+.grille-choix {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+
+.btn-choix {
+    background-color: var(--couleur-surface);
+    border: 2px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    padding: 1.25rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+    cursor: pointer;
+    box-shadow: var(--ombre);
+    color: var(--couleur-texte);
+    font-weight: 700;
+    font-size: 1rem;
+    transition: transform var(--transition), border-color var(--transition), background-color var(--transition);
+}
+
+.btn-choix:hover:not(:disabled) {
+    transform: translateY(-4px);
+    border-color: var(--couleur-accent);
+    background-color: var(--couleur-surface-alt);
+}
+
+.btn-choix:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.zone-actions {
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+.btn-secondaire {
+    background-color: var(--couleur-accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transition), transform 0.15s ease;
+}
+
+.btn-secondaire:hover {
+    background-color: var(--couleur-accent-survol);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Historique des manches
+   ========================================================================== */
+.section-historique {
+    background-color: var(--couleur-surface);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    padding: 1.5rem;
+    box-shadow: var(--ombre);
+}
+
+.liste-historique {
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+    max-height: 15rem;
+    overflow-y: auto;
+}
+
+.liste-historique li {
+    padding: 0.6rem 0.9rem;
+    border-radius: 0.45rem;
+    background-color: var(--couleur-surface-alt);
+    font-size: 0.95rem;
+    border-left: 4px solid var(--couleur-bordure);
+}
+
+.liste-historique li.gagne {
+    border-left-color: var(--couleur-gagne);
+}
+
+.liste-historique li.perdu {
+    border-left-color: var(--couleur-perdu);
+}
+
+.liste-historique li.egalite {
+    border-left-color: var(--couleur-egalite);
+}
+
+.historique-vide {
+    text-align: center;
+    color: var(--couleur-texte-secondaire);
+}
+
+/* ==========================================================================
+   Responsive (Mobile & Tablette)
+   ========================================================================== */
+@media (max-width: 600px) {
+    .section-scores {
+        gap: 0.6rem;
+    }
+
+    .valeur-score {
+        font-size: 1.75rem;
+    }
+
+    .duel-grille {
+        gap: 1.25rem;
+    }
+
+    .duel-choix img {
+        width: 4.75rem;
+        height: 4.75rem;
+    }
+
+    .grille-choix {
+        grid-template-columns: 1fr;
+    }
+
+    .btn-choix {
+        flex-direction: row;
+        justify-content: center;
+        padding: 0.9rem;
+    }
+
+    .btn-choix img {
+        width: 3.25rem;
+        height: 3.25rem;
+    }
+}

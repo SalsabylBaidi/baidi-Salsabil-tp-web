@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jeu Pierre-Feuille-Ciseaux contre l'ordinateur, premier à 5 points.">
+    <title>Pierre – Feuille – Ciseaux | Jeu Web</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- Lien d'évitement pour l'accessibilité -->
+    <a href="#contenu-principal" class="lien-evitement">Aller au jeu</a>
+
+    <!-- En-tête de la page -->
+    <header class="entete-site">
+        <div class="conteneur entete-contenu">
+            <h1>Pierre – Feuille – Ciseaux</h1>
+            <p class="sous-titre">Affrontez l'ordinateur — Premier à 5 points gagne la partie !</p>
+        </div>
+    </header>
+
+    <main id="contenu-principal" class="conteneur">
+        <!-- Tableau des scores -->
+        <section class="section-scores" aria-label="Tableau des scores">
+            <h2 class="visuellement-cache">Scores</h2>
+            <article class="carte-score">
+                <p class="label-score">Joueur</p>
+                <p id="score-joueur" class="valeur-score" aria-live="polite">0</p>
+            </article>
+
+            <article class="carte-score carte-objectif">
+                <p class="label-score">Objectif</p>
+                <p class="valeur-objectif">5 pts</p>
+            </article>
+
+            <article class="carte-score">
+                <p class="label-score">Ordinateur</p>
+                <p id="score-ordinateur" class="valeur-score" aria-live="polite">0</p>
+            </article>
+        </section>
+
+        <!-- Zone d'arène (affichage du duel et du résultat) -->
+        <section class="section-arene" aria-label="Résultat de la manche">
+            <h2 class="visuellement-cache">Duel en cours</h2>
+            <div class="duel-grille">
+                <figure class="duel-choix">
+                    <img id="img-choix-joueur" src="images/pierre.png" alt="En attente du choix du joueur" width="100" height="100">
+                    <figcaption id="label-choix-joueur">Votre choix</figcaption>
+                </figure>
+
+                <p class="versus" aria-hidden="true">VS</p>
+
+                <figure class="duel-choix">
+                    <img id="img-choix-ordi" src="images/pierre.png" alt="En attente du choix de l'ordinateur" width="100" height="100">
+                    <figcaption id="label-choix-ordi">Ordinateur</figcaption>
+                </figure>
+            </div>
+
+            <p id="message-resultat" class="message-resultat" role="status" aria-live="polite">
+                Choisissez une arme pour commencer !
+            </p>
+        </section>
+
+        <!-- Boutons de choix du joueur -->
+        <section class="section-choix" aria-labelledby="titre-choix">
+            <h2 id="titre-choix" class="titre-section">Faites votre choix</h2>
+            <div class="grille-choix">
+                <button type="button" class="btn-choix" data-choix="pierre" aria-label="Choisir Pierre">
+                    <img src="images/pierre.png" alt="" width="80" height="80">
+                    <span>Pierre</span>
+                </button>
+
+                <button type="button" class="btn-choix" data-choix="feuille" aria-label="Choisir Feuille">
+                    <img src="images/feuille.png" alt="" width="80" height="80">
+                    <span>Feuille</span>
+                </button>
+
+                <button type="button" class="btn-choix" data-choix="ciseaux" aria-label="Choisir Ciseaux">
+                    <img src="images/ciseaux.png" alt="" width="80" height="80">
+                    <span>Ciseaux</span>
+                </button>
+            </div>
+
+            <div class="zone-actions">
+                <button type="button" id="btn-reinitialiser" class="btn-secondaire">
+                    Rejouer / Réinitialiser
+                </button>
+            </div>
+        </section>
+
+        <!-- Historique des manches -->
+        <section class="section-historique" aria-labelledby="titre-historique">
+            <h2 id="titre-historique" class="titre-section">Historique des manches</h2>
+            <ul id="liste-historique" class="liste-historique">
+                <li class="historique-vide">Aucune manche jouée pour le moment.</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="pied-de-page">
+        <div class="conteneur">
+            <p>&copy; 2026 — Projet Web Pierre–Feuille–Ciseaux</p>
+        </div>
+    </footer>
+</body>
+</html>

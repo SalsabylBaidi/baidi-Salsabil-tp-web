@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Application simple pour organiser vos tâches quotidiennes.">
+  <title>TaskFlow — Gestion de tâches</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="TaskFlow, accueil"><span class="brand-mark" aria-hidden="true">✓</span><span>task<span class="brand-accent">flow</span></span></a>
+    <p class="header-note">Organisez vos idées. Avancez sereinement.</p>
+  </header>
+
+  <main class="app-shell">
+    <section class="welcome-section" aria-labelledby="welcome-title">
+      <div class="welcome-copy">
+        <p class="eyebrow">VOTRE ESPACE PERSONNEL</p>
+        <h1 id="welcome-title">Une chose à la fois.<br><span>Vous allez y arriver.</span></h1>
+        <p class="welcome-description">Notez vos tâches, gardez le cap et célébrez chaque petite victoire.</p>
+      </div>
+      <img src="images.jpeg">
+    </section>
+
+    <section class="task-panel" aria-labelledby="tasks-title">
+      <div class="panel-heading">
+        <div><p class="eyebrow">PLANIFICATION</p><h2 id="tasks-title">Ma liste de tâches</h2></div>
+        <p class="remaining-count" aria-live="polite"><strong id="remaining-count">0</strong> <span id="remaining-label">tâche restante</span></p>
+      </div>
+
+      <form class="task-form" id="task-form">
+        <label class="visually-hidden" for="task-input">Nouvelle tâche</label>
+        <input id="task-input" name="task" type="text" maxlength="120" placeholder="Ex. : Réviser le chapitre de statistiques..." autocomplete="off" required>
+        <button class="add-button" type="submit"><span aria-hidden="true">+</span><span>Ajouter</span></button>
+      </form>
+      <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+
+      <nav class="filter-bar" aria-label="Filtrer les tâches">
+        <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Toutes</button>
+        <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Actives</button>
+        <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Terminées</button>
+      </nav>
+
+      <ul class="task-list" id="task-list" aria-label="Liste des tâches"></ul>
+      <div class="empty-state" id="empty-state">
+        <img src="images.jpeg">
+        <h3 id="empty-title">Votre liste est toute propre !</h3>
+        <p id="empty-description">Ajoutez votre première tâche pour commencer.</p>
+      </div>
+
+      <footer class="panel-footer">
+        <span><span class="status-dot" aria-hidden="true"></span> Vos tâches sont sauvegardées automatiquement.</span>
+        <button class="clear-completed" id="clear-completed" type="button">Effacer les tâches terminées</button>
+      </footer>
+    </section>
+    <p class="page-tip">Petit conseil : commencez par la tâche la plus importante.</p>
+  </main>
+  <footer class="site-footer"><p>© 2026 TaskFlow · Simplement organisé.</p></footer>
+</body>
+</html>
